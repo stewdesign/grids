@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Layout System — AA Design System</title>
+<style>
+  :root {
+    --yellow: #FFD300;
+    --dark: #00081C;
+    --mid: #4D5260;
+    --light: #F7F7F6;
+    --border: #E9EAEA;
+    --teal: #06757F;
+    --green: #02542D;
+    --red: #C00F0C;
+    --base-size: 1rem;
+    --type-scale: 1.333;
+    --h5: calc(var(--base-size) * var(--type-scale));
+    --h4: calc(var(--h5) * var(--type-scale));
+    --h3: calc(var(--h4) * var(--type-scale));
+    --h2: calc(var(--h3) * var(--type-scale));
+    --h1: calc(var(--h2) * var(--type-scale));
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: Arial, sans-serif;
+    font-size: 1rem;
+    color: var(--dark);
+    line-height: 1.6;
+    background: white;
+    padding: 4rem;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  /* ── Header ── */
+  .doc-header {
+    border-bottom: 4px solid var(--yellow);
+    padding-bottom: 2rem;
+    margin-bottom: 3rem;
+  }
+  .doc-header .label {
+    font-size: 0.75rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--mid);
+    margin-bottom: 0.5rem;
+  }
+  .doc-header h1 {
+    font-size: var(--h1);
+    line-height: 1.1;
+    margin-bottom: 0.75rem;
+  }
+  .doc-header p {
+    font-size: 1.1rem;
+    color: var(--mid);
+    max-width: 640px;
+  }
+
+  /* ── Sections ── */
+  .section { margin-bottom: 4rem; }
+  .section-label {
+    font-size: 0.7rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--mid);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  h2 {
+    font-size: var(--h3);
+    margin-bottom: 0.75rem;
+    line-height: 1.2;
+  }
+  h3 {
+    font-size: var(--h4);
+    margin-bottom: 0.5rem;
+    margin-top: 2rem;
+    line-height: 1.2;
+  }
+  p { color: var(--mid); margin-bottom: 1rem; }
+  code {
+    font-family: 'Courier New', monospace;
+    font-size: 0.85em;
+    background: var(--light);
+    padding: 2px 6px;
+    border-radius: 3px;
+    color: var(--dark);
+  }
+
+  /* ── Spec grid ── */
+  .spec-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin: 1.5rem 0;
+  }
+  .spec-card {
+    background: var(--light);
+    border-radius: 8px;
+    padding: 1.5rem;
+  }
+  .spec-card h3 { margin-top: 0; font-size: 1rem; }
+  .spec-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.875rem;
+  }
+  .spec-row:last-child { border-bottom: none; }
+  .spec-row span:first-child { color: var(--mid); }
+  .spec-row span:last-child { font-weight: bold; color: var(--dark); }
+
+  /* ── Layout patterns ── */
+  .patterns { display: flex; flex-direction: column; gap: 1.5rem; margin: 1.5rem 0; }
+  .pattern-card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .pattern-header {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    align-items: start;
+    padding: 1.25rem 1.5rem;
+    gap: 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .pattern-name { font-weight: bold; font-size: 1rem; }
+  .pattern-classes { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.3rem; }
+  .pill {
+    font-family: 'Courier New', monospace;
+    font-size: 0.75rem;
+    background: var(--dark);
+    color: white;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .pattern-meta { font-size: 0.875rem; color: var(--mid); }
+  .pattern-meta strong { color: var(--dark); }
+  .pattern-diagram {
+    padding: 1.25rem 1.5rem;
+    background: var(--light);
+    display: flex;
+    gap: 8px;
+    align-items: stretch;
+    min-height: 64px;
+  }
+  .block {
+    background: var(--yellow);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: bold;
+    color: var(--dark);
+    padding: 0.75rem;
+    min-height: 52px;
+  }
+  .block-secondary { background: #FFE691; }
+  .block-tertiary { background: #FFEFB8; }
+  .block-mobile {
+    background: none;
+    border: 1px dashed #999;
+    color: var(--mid);
+    font-weight: normal;
+    font-size: 0.7rem;
+    text-align: center;
+  }
+  .pattern-footer {
+    padding: 0.75rem 1.5rem;
+    font-size: 0.8rem;
+    color: var(--mid);
+    display: flex;
+    gap: 2rem;
+  }
+  .pattern-footer span strong { color: var(--dark); }
+
+  /* ── Rows section ── */
+  .row-diagram {
+    background: var(--light);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+  }
+  .row-diagram .container-label {
+    font-size: 0.7rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--mid);
+    margin-bottom: 0.75rem;
+  }
+  .row-demo {
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    padding: 1rem;
+    background: white;
+    margin-bottom: 0.75rem;
+  }
+  .row-demo-label {
+    font-size: 0.65rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--mid);
+    margin-bottom: 0.5rem;
+  }
+  .row-items { display: flex; gap: 8px; }
+  .row-block {
+    background: var(--yellow);
+    border-radius: 4px;
+    padding: 0.75rem 1rem;
+    font-size: 0.75rem;
+    font-weight: bold;
+    color: var(--dark);
+    text-align: center;
+  }
+  .row-block.secondary { background: #FFE691; }
+  .row-block.tertiary { background: #FFEFB8; }
+
+  /* ── Do/Don't ── */
+  .rules { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0; }
+  .rule-group { border-radius: 8px; padding: 1.25rem; }
+  .rule-group.do { background: #EBFFEE; }
+  .rule-group.dont { background: #FEE9E7; }
+  .rule-group h4 {
+    font-size: 0.85rem;
+    font-weight: bold;
+    margin-bottom: 0.75rem;
+  }
+  .rule-group.do h4 { color: var(--green); }
+  .rule-group.dont h4 { color: var(--red); }
+  .rule-group ul { list-style: none; padding: 0; }
+  .rule-group ul li {
+    font-size: 0.875rem;
+    padding: 0.35rem 0;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    color: var(--dark);
+  }
+  .rule-group ul li:last-child { border-bottom: none; }
+
+  /* ── Component table ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    font-size: 0.875rem;
+  }
+  th {
+    background: var(--dark);
+    color: white;
+    padding: 10px 14px;
+    text-align: left;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  td { padding: 10px 14px; border-bottom: 1px solid var(--border); color: var(--mid); }
+  td:first-child { font-family: 'Courier New', monospace; color: var(--dark); font-weight: bold; }
+  tr:nth-child(even) td { background: var(--light); }
+  .highlight-row td { background: #FFF9D6 !important; }
+
+  /* ── CSS block ── */
+  .css-block {
+    background: var(--dark);
+    color: #E9EAEA;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+    font-family: 'Courier New', monospace;
+    font-size: 0.8rem;
+    line-height: 1.8;
+    overflow-x: auto;
+  }
+  .css-comment { color: #666; }
+  .css-prop { color: var(--yellow); }
+  .css-val { color: #ABE5F4; }
+  .css-selector { color: #AFF4C6; }
+
+  /* ── Warning box ── */
+  .callout {
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    margin: 1.5rem 0;
+    font-size: 0.9rem;
+  }
+  .callout.note { background: #E6F1FB; border-left: 4px solid #1E6BA5; }
+  .callout.warning { background: #FFF9D6; border-left: 4px solid #BE9C00; }
+  .callout.danger { background: #FEE9E7; border-left: 4px solid var(--red); }
+  .callout strong { display: block; margin-bottom: 0.3rem; }
+  .callout.note strong { color: #0C447C; }
+  .callout.warning strong { color: #7A6000; }
+  .callout.danger strong { color: var(--red); }
+  .callout p { color: var(--dark); margin: 0; }
+
+  /* ── Not build section ── */
+  .not-build {
+    background: var(--light);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+  }
+  .not-build h4 { font-size: 0.9rem; margin-bottom: 0.5rem; color: var(--dark); }
+  .not-build p { font-size: 0.875rem; margin-bottom: 0; }
+
+  /* ── Footer ── */
+  .doc-footer {
+    border-top: 1px solid var(--border);
+    padding-top: 1.5rem;
+    margin-top: 4rem;
+    font-size: 0.8rem;
+    color: var(--mid);
+    display: flex;
+    justify-content: space-between;
+  }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="doc-header">
+  <div class="label">Foundations — Layout</div>
+  <h1>Layout system</h1>
+  <p>A CSS grid system built on five named layout patterns. Designers choose a pattern, not a column count.</p>
+</div>
+
+<!-- Overview -->
+<div class="section">
+  <div class="section-label">01 Overview</div>
+  <h2>Constrained by design</h2>
+  <p>The layout system is built on CSS custom properties and a 12-column grid. It is intentionally constrained — rather than exposing raw column spans to designers, it provides five named layout patterns that cover the vast majority of content arrangements on the site.</p>
+  <p>This constraint is deliberate. Giving designers unlimited column control leads to inconsistent layouts that drift from the grid. Giving them five named options keeps designs consistent and makes design-to-code handoff unambiguous — a designer who uses <code>Row-66-33</code> in Figma maps directly to <code>.grid-item-66</code> and <code>.grid-item-33</code> in code. No interpretation needed.</p>
+</div>
+
+<!-- Grid spec -->
+<div class="section">
+  <div class="section-label">02 Grid specification</div>
+  <h2>Breakpoints and values</h2>
+  <p>The grid changes once — at 37.5em (600px). No desktop breakpoint is needed because the container <code>max-width</code> of 80rem (1280px) handles the upper boundary automatically.</p>
+
+  <div class="spec-grid">
+    <div class="spec-card">
+      <h3>Mobile — up to 600px</h3>
+      <div class="spec-row"><span>Columns</span><span>4</span></div>
+      <div class="spec-row"><span>Grid margin</span><span>16px</span></div>
+      <div class="spec-row"><span>Column gap</span><span>32px</span></div>
+      <div class="spec-row"><span>Between sections</span><span>64px</span></div>
+      <div class="spec-row"><span>Max width</span><span>375px (viewport)</span></div>
+    </div>
+    <div class="spec-card">
+      <h3>Tablet and above — 600px+</h3>
+      <div class="spec-row"><span>Columns</span><span>12</span></div>
+      <div class="spec-row"><span>Grid margin</span><span>24–32px</span></div>
+      <div class="spec-row"><span>Column gap</span><span>48px</span></div>
+      <div class="spec-row"><span>Between sections</span><span>96px</span></div>
+      <div class="spec-row"><span>Container max width</span><span>1280px (80rem)</span></div>
+    </div>
+  </div>
+
+  <div class="callout note">
+    <strong>No desktop breakpoint needed</strong>
+    <p>The tablet variables apply from 600px upwards. The container's <code>max-width: 80rem</code> centres the grid on large viewports — no additional CSS required at desktop.</p>
+  </div>
+</div>
+
+<!-- Layout patterns -->
+<div class="section">
+  <div class="section-label">03 Layout patterns</div>
+  <h2>The five patterns</h2>
+  <p>Every layout on the site uses one of these five patterns. Use the pattern name — not a column count — when specifying layouts in Figma or describing them in handoff.</p>
+
+  <div class="patterns">
+
+    <!-- 100 -->
+    <div class="pattern-card">
+      <div class="pattern-header">
+        <div>
+          <div class="pattern-name">Full width</div>
+          <div class="pattern-classes">
+            <span class="pill">.grid-item-100</span>
+          </div>
+        </div>
+        <div class="pattern-meta">
+          <p style="margin:0"><strong>Use for:</strong> Hero sections, page-level headings, banners, full-width images, notification bars.</p>
+          <p style="margin:0.3rem 0 0"><strong>Avoid:</strong> Long-form body copy — full-width text lines exceed readable length. Use 66 or 50 instead.</p>
+        </div>
+      </div>
+      <div class="pattern-diagram">
+        <div class="block" style="flex:1">100%</div>
+      </div>
+      <div class="pattern-footer">
+        <span><strong>Mobile:</strong> span 4</span>
+        <span><strong>Tablet+:</strong> span 12</span>
+      </div>
+    </div>
+
+    <!-- 66/33 -->
+    <div class="pattern-card">
+      <div class="pattern-header">
+        <div>
+          <div class="pattern-name">Two-thirds / one-third</div>
+          <div class="pattern-classes">
+            <span class="pill">.grid-item-66</span>
+            <span class="pill">.grid-item-33</span>
+          </div>
+        </div>
+        <div class="pattern-meta">
+          <p style="margin:0"><strong>Use for:</strong> Editorial layouts, content with a supporting sidebar, image with caption, primary content with secondary action.</p>
+          <p style="margin:0.3rem 0 0"><strong>Mobile behaviour:</strong> Both items stack full width — 66 item first, 33 below.</p>
+        </div>
+      </div>
+      <div class="pattern-diagram">
+        <div class="block" style="flex:8">66%</div>
+        <div class="block block-secondary" style="flex:4">33%</div>
+      </div>
+      <div class="pattern-footer">
+        <span><strong>Mobile:</strong> both span 4 (stacked)</span>
+        <span><strong>Tablet+:</strong> 8 cols + 4 cols</span>
+      </div>
+    </div>
+
+    <!-- 50/50 -->
+    <div class="pattern-card">
+      <div class="pattern-header">
+        <div>
+          <div class="pattern-name">Equal halves</div>
+          <div class="pattern-classes">
+            <span class="pill">.grid-item-50</span>
+            <span class="pill">.grid-item-50</span>
+          </div>
+        </div>
+        <div class="pattern-meta">
+          <p style="margin:0"><strong>Use for:</strong> Side-by-side comparisons, two equal-weight cards, image pairs.</p>
+          <p style="margin:0.3rem 0 0"><strong>Mobile behaviour:</strong> Remains side by side (span 2 of 4-col grid). For content-heavy items that need full width at mobile, use 66/33 instead.</p>
+        </div>
+      </div>
+      <div class="pattern-diagram">
+        <div class="block" style="flex:1">50%</div>
+        <div class="block block-secondary" style="flex:1">50%</div>
+      </div>
+      <div class="pattern-footer">
+        <span><strong>Mobile:</strong> span 2 (side by side)</span>
+        <span><strong>Tablet+:</strong> span 6 each</span>
+      </div>
+    </div>
+
+    <!-- 33/33/33 -->
+    <div class="pattern-card">
+      <div class="pattern-header">
+        <div>
+          <div class="pattern-name">Three equal columns</div>
+          <div class="pattern-classes">
+            <span class="pill">.grid-item-33</span>
+            <span class="pill">.grid-item-33</span>
+            <span class="pill">.grid-item-33</span>
+          </div>
+        </div>
+        <div class="pattern-meta">
+          <p style="margin:0"><strong>Use for:</strong> Three-up card grids, feature lists, icon + heading + text groups.</p>
+          <p style="margin:0.3rem 0 0"><strong>Mobile behaviour:</strong> All three items stack full width. If you need two items visible at mobile, use 50/50.</p>
+        </div>
+      </div>
+      <div class="pattern-diagram">
+        <div class="block" style="flex:1">33%</div>
+        <div class="block block-secondary" style="flex:1">33%</div>
+        <div class="block block-tertiary" style="flex:1">33%</div>
+      </div>
+      <div class="pattern-footer">
+        <span><strong>Mobile:</strong> span 4 each (stacked)</span>
+        <span><strong>Tablet+:</strong> span 4 each</span>
+      </div>
+    </div>
+
+    <!-- 25/25/25/25 -->
+    <div class="pattern-card">
+      <div class="pattern-header">
+        <div>
+          <div class="pattern-name">Four equal columns</div>
+          <div class="pattern-classes">
+            <span class="pill">.grid-item-25</span>
+            <span class="pill">.grid-item-25</span>
+            <span class="pill">.grid-item-25</span>
+            <span class="pill">.grid-item-25</span>
+          </div>
+        </div>
+        <div class="pattern-meta">
+          <p style="margin:0"><strong>Use for:</strong> Four-up product or feature grids, icon rows.</p>
+          <p style="margin:0.3rem 0 0"><strong>Mobile behaviour:</strong> All four items stack full width. Consider whether four items need equal prominence or a different pattern serves the content better.</p>
+        </div>
+      </div>
+      <div class="pattern-diagram">
+        <div class="block" style="flex:1">25%</div>
+        <div class="block block-secondary" style="flex:1">25%</div>
+        <div class="block block-tertiary" style="flex:1">25%</div>
+        <div class="block" style="flex:1;background:#FFF7DC">25%</div>
+      </div>
+      <div class="pattern-footer">
+        <span><strong>Mobile:</strong> span 4 each (stacked)</span>
+        <span><strong>Tablet+:</strong> span 3 each</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Rows -->
+<div class="section">
+  <div class="section-label">04 Rows</div>
+  <h2>Grouping related content</h2>
+  <p>A row groups grid items that share a horizontal relationship. It sits inside the container and wraps the grid items that belong together as a unit — they tell the same story, support the same section, or form a single visual group.</p>
+
+  <div class="row-diagram">
+    <div class="container-label">Container</div>
+    <div class="row-demo">
+      <div class="row-demo-label">Row 1 — 66/33</div>
+      <div class="row-items">
+        <div class="row-block" style="flex:8">Primary content (.grid-item-66)</div>
+        <div class="row-block secondary" style="flex:4">Supporting (.grid-item-33)</div>
+      </div>
+    </div>
+    <div class="row-demo">
+      <div class="row-demo-label">Row 2 — 33/33/33</div>
+      <div class="row-items">
+        <div class="row-block" style="flex:1">Card (.grid-item-33)</div>
+        <div class="row-block secondary" style="flex:1">Card (.grid-item-33)</div>
+        <div class="row-block tertiary" style="flex:1">Card (.grid-item-33)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rules">
+    <div class="rule-group do">
+      <h4>✓ Use a row when</h4>
+      <ul>
+        <li>Two or more grid items belong together as a horizontal unit</li>
+        <li>The items tell the same story or support the same section</li>
+        <li>You need inner gap control between related items</li>
+      </ul>
+    </div>
+    <div class="rule-group dont">
+      <h4>✕ Do not use a row when</h4>
+      <ul>
+        <li>There is only one grid item — it does not need a wrapper</li>
+        <li>You want a full-width section container — use a panel instead</li>
+        <li>You are tempted to nest a row inside a row — rows are flat, one level only</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout danger">
+    <strong>Never nest rows</strong>
+    <p>The grid is intentionally flat. Nesting a row inside a row breaks the column relationship and makes the layout unpredictable across breakpoints.</p>
+  </div>
+</div>
+
+<!-- Single column -->
+<div class="section">
+  <div class="section-label">05 Single column</div>
+  <h2>Editorial and long-form content</h2>
+  <p>For editorial content — articles, guidance pages, legal text — a centred single column is more appropriate than a multi-column grid. It uses <code>grid-column: 2 / span 10</code> at tablet and above, insetting the content from the grid edges and keeping line lengths readable.</p>
+  <div class="callout note">
+    <strong>When to use single column</strong>
+    <p>Documentation pages, article bodies, legal content, terms and conditions, any long-form text where line length and reading comfort matter more than layout variety.</p>
+  </div>
+</div>
+
+<!-- CSS reference -->
+<div class="section">
+  <div class="section-label">06 CSS reference</div>
+  <h2>Full implementation</h2>
+  <div class="css-block">
+<span class="css-comment">/* ── Mobile first — 4 column grid ── */</span><br>
+<span class="css-selector">:root</span> {<br>
+&nbsp;&nbsp;<span class="css-prop">--grid-column</span>: <span class="css-val">repeat(4, 1fr)</span>;<br>
+&nbsp;&nbsp;<span class="css-prop">--grid-gutter</span>: <span class="css-val">1.5rem</span>;<br>
+&nbsp;&nbsp;<span class="css-prop">--grid-gap</span>: <span class="css-val">2.5rem</span>;<br>
+&nbsp;&nbsp;<span class="css-prop">--inner-gap</span>: <span class="css-val">1rem</span>;<br>
+<br>
+&nbsp;&nbsp;<span class="css-comment">/* Layout patterns */</span><br>
+&nbsp;&nbsp;<span class="css-prop">--grid-item-100</span>: <span class="css-val">span 4</span>;<br>
+&nbsp;&nbsp;<span class="css-prop">--grid-item-66</span>: <span class="css-val">span 4</span>;<br>
+&nbsp;&nbsp;<span class="css-prop">--grid-item-50</span>: <span class="css-val">span 2</span>;<br>
+&nbsp;&nbsp;<span class="css-prop">--grid-item-33</span>: <span class="css-val">span 4</span>;<br>
+&nbsp;&nbsp;<span class="css-prop">--grid-item-25</span>: <span class="css-val">span 4</span>;<br>
+}<br><br>
+<span class="css-selector">.container</span> {<br>
+&nbsp;&nbsp;<span class="css-prop">width</span>: <span class="css-val">calc(100% - 2rem)</span>;<br>
+&nbsp;&nbsp;<span class="css-prop">margin</span>: <span class="css-val">0 auto</span>;<br>
+&nbsp;&nbsp;<span class="css-prop">max-width</span>: <span class="css-val">80rem</span>;<br>
+&nbsp;&nbsp;<span class="css-prop">display</span>: <span class="css-val">grid</span>;<br>
+&nbsp;&nbsp;<span class="css-prop">gap</span>: <span class="css-val">var(--grid-gap)</span>;<br>
+}<br><br>
+<span class="css-selector">.grid</span> {<br>
+&nbsp;&nbsp;<span class="css-prop">display</span>: <span class="css-val">grid</span>;<br>
+&nbsp;&nbsp;<span class="css-prop">grid-template-columns</span>: <span class="css-val">var(--grid-column)</span>;<br>
+&nbsp;&nbsp;<span class="css-prop">grid-column-gap</span>: <span class="css-val">var(--grid-gutter)</span>;<br>
+}<br><br>
+<span class="css-selector">.row</span> { <span class="css-prop">gap</span>: <span class="css-val">var(--inner-gap)</span>; }<br>
+<span class="css-selector">.grid-item-100</span> { <span class="css-prop">grid-column</span>: <span class="css-val">var(--grid-item-100)</span>; }<br>
+<span class="css-selector">.grid-item-66</span>  { <span class="css-prop">grid-column</span>: <span class="css-val">var(--grid-item-66)</span>; }<br>
+<span class="css-selector">.grid-item-50</span>  { <span class="css-prop">grid-column</span>: <span class="css-val">var(--grid-item-50)</span>; }<br>
+<span class="css-selector">.grid-item-33</span>  { <span class="css-prop">grid-column</span>: <span class="css-val">var(--grid-item-33)</span>; }<br>
+<span class="css-selector">.grid-item-25</span>  { <span class="css-prop">grid-column</span>: <span class="css-val">var(--grid-item-25)</span>; }<br><br>
+<span class="css-comment">/* ── Tablet and above — 12 column grid ── */</span><br>
+<span class="css-selector">@media screen and (min-width: 37.5em)</span> {<br>
+&nbsp;&nbsp;<span class="css-selector">:root</span> {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="css-prop">--grid-column</span>: <span class="css-val">repeat(12, 1fr)</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="css-prop">--grid-item-100</span>: <span class="css-val">span 12</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="css-prop">--grid-item-66</span>: <span class="css-val">span 8</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="css-prop">--grid-item-50</span>: <span class="css-val">span 6</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="css-prop">--grid-item-33</span>: <span class="css-val">span 4</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="css-prop">--grid-item-25</span>: <span class="css-val">span 3</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="css-prop">--grid-item-single</span>: <span class="css-val">2 / span 10</span>;<br>
+&nbsp;&nbsp;}<br>
+}<br><br>
+<span class="css-comment">/* ── No desktop breakpoint needed ── */</span><br>
+<span class="css-comment">/* max-width: 80rem on .container handles large viewports */</span>
+  </div>
+</div>
+
+<!-- Figma library -->
+<div class="section">
+  <div class="section-label">07 Figma library</div>
+  <h2>What to build — and what not to build</h2>
+  <p>The library decision is the most consequential part of the layout system. The wrong choice creates more work than it saves.</p>
+
+  <h3>Recommended — Row components with named slots</h3>
+  <p>Build a small set of named row components — one per layout pattern — where each slot is the correct proportional width at each breakpoint. The component names match the CSS class names exactly, so handoff is unambiguous.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Component</th>
+        <th>Slots</th>
+        <th>Variants</th>
+        <th>Priority</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="highlight-row">
+        <td>Row-66-33</td>
+        <td>.grid-item-66, .grid-item-33</td>
+        <td>Size=Default, Size=Tablet ></td>
+        <td>Build first</td>
+      </tr>
+      <tr>
+        <td>Row-33-66</td>
+        <td>.grid-item-33, .grid-item-66</td>
+        <td>Size=Default, Size=Tablet ></td>
+        <td>Build second</td>
+      </tr>
+      <tr>
+        <td>Row-50-50</td>
+        <td>.grid-item-50, .grid-item-50</td>
+        <td>Size=Default, Size=Tablet ></td>
+        <td>Build second</td>
+      </tr>
+      <tr>
+        <td>Row-33-33-33</td>
+        <td>Three .grid-item-33 slots</td>
+        <td>Size=Default, Size=Tablet ></td>
+        <td>Build third</td>
+      </tr>
+      <tr>
+        <td>Row-25-25-25-25</td>
+        <td>Four .grid-item-25 slots</td>
+        <td>Size=Default, Size=Tablet ></td>
+        <td>Build third</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout warning">
+    <strong>Slots communicate intent, they do not enforce it</strong>
+    <p>A designer can still place any content in any slot and resize it. The row component provides the correct starting proportions and shared language. The documentation does the constraining work — not the component.</p>
+  </div>
+
+  <h3>What not to build</h3>
+
+  <div class="not-build">
+    <h4>✕ Row-100</h4>
+    <p>A single full-width item inside a row wrapper adds a div that does nothing structural. Single items do not need row wrappers. Drop this.</p>
+  </div>
+
+  <div class="not-build" style="margin-top:0.75rem">
+    <h4>✕ Full-page layout components</h4>
+    <p>A page assembled from panel components with grid slots is useful as a reference frame for documentation, but should not be a library component. A full-page layout is too broad to be reusable — every page is different. The composable pieces (rows, panels) are the right level of abstraction.</p>
+  </div>
+
+  <div class="not-build" style="margin-top:0.75rem">
+    <h4>✕ Custom column combinations</h4>
+    <p>Row-66-66, Row-25-75, or any other combination not in the five patterns. If a designer asks for one, the answer is that the system does not support it — not that a new component should be built. The constraint is the feature.</p>
+  </div>
+</div>
+
+<!-- Accessibility -->
+<div class="section">
+  <div class="section-label">08 Accessibility</div>
+  <h2>Reading and tab order</h2>
+  <div class="rules">
+    <div class="rule-group do">
+      <h4>✓ Do</h4>
+      <ul>
+        <li>Ensure DOM order matches visual reading order</li>
+        <li>On mobile, primary content should appear first in the stack</li>
+        <li>Test tab order with keyboard navigation before shipping</li>
+      </ul>
+    </div>
+    <div class="rule-group dont">
+      <h4>✕ Do not</h4>
+      <ul>
+        <li>Use CSS <code>order</code> to resequence content that has a logical reading flow</li>
+        <li>Create layouts where visual order and tab order diverge</li>
+        <li>Assume stacking order on mobile is obvious — specify it explicitly in handoff</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="doc-footer">
+  <span>AA Design System — Layout system</span>
+  <span>Foundations</span>
+</div>
+
+</body>
+</html>
